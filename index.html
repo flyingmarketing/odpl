@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Company | Home</title>
+<meta name="claude:search" content="Company website homepage with a sticky header (logo on the left; Home, Projects, Team, Testimonial, Clients, Career, Compliance, Contact Us) and a full-screen hero slider with 10 auto-playing slides. Dark navy and signal-yellow engineering look, works on mobile and in dark mode.">
+<style>
+:root{
+  --ink:#10213a; --ink2:#1b3558; --paper:#f4f6f9; --text:#0f1b2d; --muted:#51607a;
+  --accent:#f2b400; --accent-ink:#1a1400; --header:rgba(255,255,255,.94); --line:#dbe2ec;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1424;--text:#eaf0f8;--muted:#9fb0c8;--header:rgba(11,20,36,.94);--line:#22344f;}}
+:root[data-theme="dark"]{--paper:#0b1424;--text:#eaf0f8;--muted:#9fb0c8;--header:rgba(11,20,36,.94);--line:#22344f;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--paper);color:var(--text);font-family:"Barlow","Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--header);z-index:30}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--header);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:0 auto;padding:0 20px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.2px}
+.mark{width:42px;height:42px;border-radius:8px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.mark::before{content:"";position:absolute;width:26px;height:26px;border:4px solid var(--accent);transform:rotate(45deg);border-radius:3px}
+.mark span{position:relative;color:#fff;font-weight:800;font-size:.95rem}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:block;padding:10px 12px;border-radius:6px;font-weight:600;font-size:.97rem;color:var(--text)}
+nav a:hover{background:var(--line)}
+nav a.active{box-shadow:inset 0 -3px 0 var(--accent)}
+nav li:last-child a{background:var(--accent);color:var(--accent-ink);margin-left:6px}
+nav li:last-child a:hover{filter:brightness(.95)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;margin:auto}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+@media (max-width:980px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;padding:10px 20px 18px}
+  nav li:last-child a{margin:8px 0 0;text-align:center}
+}
+
+/* Hero */
+.hero{position:relative;flex:1;min-height:520px;overflow:hidden;background:var(--ink);color:#fff}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;display:flex;align-items:center}
+.slide.on{opacity:1;visibility:visible}
+.slide::before{content:"";position:absolute;inset:0;background:var(--bg);}
+.slide::after{content:"";position:absolute;inset:0;background:var(--pat);opacity:.18}
+.inner{position:relative;max-width:1280px;margin:0 auto;padding:0 20px 70px;width:100%}
+.inner h1{font-size:clamp(2.1rem,6vw,4.6rem);line-height:1.02;margin:0 0 16px;max-width:15ch;font-weight:800;letter-spacing:-.5px}
+.inner p{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;max-width:52ch;margin:0 0 26px;color:#dbe6f5}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 24px;border-radius:8px;font-weight:700;border:2px solid var(--accent)}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.s{color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.ctrl{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto}
+.dots{display:flex;gap:8px}
+.dots button{width:28px;height:6px;border:0;border-radius:3px;background:rgba(255,255,255,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button.on{background:rgba(255,255,255,.35)}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:fill var(--dur,5s) linear forwards}
+.paused .dots button.on::after{animation-play-state:paused}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;font-size:1.2rem;cursor:pointer}
+.arrows button:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:560px){.dots button{width:14px}.hero{min-height:560px}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.dots button.on::after{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Your Company home"><span class="mark"><span>YC</span></span>Your Company</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonial">Testimonial</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#compliance">Compliance</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="hero" id="home" aria-roledescription="carousel" aria-label="Featured highlights">
+  <div id="slides"></div>
+  <div class="ctrl">
+    <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous slide">&#8249;</button>
+      <button id="next" aria-label="Next slide">&#8250;</button>
+    </div>
+  </div>
+</main>
+
+<script>
+var DATA=[
+ ["Built right. Built to last.","Engineering and execution you can rely on, from first drawing to final handover.","Our Projects","#projects","linear-gradient(120deg,#10213a,#1f4a7d)","repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 22px)"],
+ ["Projects delivered on time.","Clear schedules, daily site tracking and no surprises on cost.","See Projects","#projects","linear-gradient(120deg,#16283f,#35557a)","repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 40px)"],
+ ["A team that knows the work.","Engineers, supervisors and skilled crews working as one site team.","Meet the Team","#team","linear-gradient(120deg,#0f2b2e,#1d5b57)","radial-gradient(circle,#fff 2px,transparent 3px) 0 0/30px 30px"],
+ ["Safety comes first.","Every site starts with a safety briefing and ends with a safety check.","Our Compliance","#compliance","linear-gradient(120deg,#3a2a0b,#8a6410)","repeating-linear-gradient(-45deg,#000 0 14px,transparent 14px 28px)"],
+ ["Quality you can verify.","Inspection checklists, material tests and documented sign-offs on every job.","Quality & Compliance","#compliance","linear-gradient(120deg,#1a2540,#3c3a7a)","repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 34px)"],
+ ["Trusted by repeat clients.","Businesses come back to us because we finish what we start.","Our Clients","#clients","linear-gradient(120deg,#2a1530,#6a2a5f)","radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/24px 24px"],
+ ["Industrial solutions.","Process, mechanical and electrical work planned around your operations.","Our Projects","#projects","linear-gradient(120deg,#0e2236,#1b5a73)","repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 18px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 18px)"],
+ ["Spaces that work and look good.","Fit-out, finishing and waterproofing handled by one accountable team.","View Projects","#projects","linear-gradient(120deg,#2b2218,#7a5a33)","repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 36px)"],
+ ["Grow your career with us.","We are hiring engineers, site supervisors and marketing talent.","See Open Roles","#career","linear-gradient(120deg,#102a1c,#2a7a4b)","radial-gradient(circle,#fff 2px,transparent 3px) 0 0/36px 36px"],
+ ["Let's plan your project.","Share your requirement and our team will reply within one working day.","Contact Us","#contact","linear-gradient(120deg,#10213a,#7a5a00)","repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 26px)"]
+];
+var DUR=5000,i=0,timer=null,paused=false;
+var box=document.getElementById('slides'),dots=document.getElementById('dots'),hero=document.querySelector('.hero');
+DATA.forEach(function(d,n){
+  var s=document.createElement('section');
+  s.className='slide';s.setAttribute('role','group');s.setAttribute('aria-label','Slide '+(n+1)+' of '+DATA.length);
+  s.style.setProperty('--bg',d[4]);s.style.setProperty('--pat',d[5]);
+  s.innerHTML='<div class="inner"><h1></h1><p></p><div class="btns"><a class="btn p"></a><a class="btn s" href="#contact">Contact Us</a></div></div>';
+  s.querySelector('h1').textContent=d[0];s.querySelector('p').textContent=d[1];
+  var a=s.querySelector('.btn.p');a.textContent=d[2];a.href=d[3];
+  if(d[3]==='#contact'){s.querySelector('.btn.s').style.display='none';}
+  box.appendChild(s);
+  var b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Go to slide '+(n+1));
+  b.onclick=function(){go(n,true)};dots.appendChild(b);
+});
+var slides=box.children,db=dots.children;
+function show(n){
+  i=(n+DATA.length)%DATA.length;
+  for(var k=0;k<slides.length;k++){slides[k].classList.toggle('on',k===i);db[k].classList.toggle('on',false);db[k].setAttribute('aria-selected',k===i)}
+  void dots.offsetWidth;db[i].classList.add('on');
+}
+function go(n,user){show(n);if(user)restart()}
+function restart(){clearTimeout(timer);if(!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setTimeout(function(){show(i+1);restart()},DUR)}
+document.getElementById('prev').onclick=function(){go(i-1,true)};
+document.getElementById('next').onclick=function(){go(i+1,true)};
+hero.addEventListener('mouseenter',function(){paused=true;hero.classList.add('paused');clearTimeout(timer)});
+hero.addEventListener('mouseleave',function(){paused=false;hero.classList.remove('paused');show(i);restart()});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1,true);if(e.key==='ArrowRight')go(i+1,true)});
+var x0=null;hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),true);x0=null});
+var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.onclick=function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+show(0);restart();
+</script>
+</body>
+</html>
